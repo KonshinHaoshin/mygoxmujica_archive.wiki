@@ -21,9 +21,9 @@ Live2D 是一种将静态 2D 插画进行动态化处理的技术，最初由日
 
 ### live2d目前分为两个版本，分别是
 
-以mygo中的角色， `千早爱音`的`live_event_253_ur` 为例，一个典型的 **Live2D Cubism 2.x 模型目录** 通常包含以下文件： 
-
 **🟦 Cubism 2.x（Live2D旧版，或者说我们在用的）**
+
+以mygo中的角色， `千早爱音`的`live_event_253_ur` 为例，一个典型的 **Live2D Cubism 2.x 模型目录** 通常包含以下文件： 
 
 ```bash
 live_event_253_ur/
@@ -50,3 +50,53 @@ live_event_253_ur/
 | `texture_01.png` | 第二张贴图（如有）                                           |
 | `xx.exp.json`    | 表情文件                                                     |
 | `xx.mtn`         | 动作文件                                                     |
+
+**🟩 Cubism 3.x ~ 5.x（Live2D 新版，主流 SDK 格式）**
+
+```bash
+MyModel/
+├── model3.json            # 主配置文件
+├── MyModel.moc3           # 模型核心文件（新版格式）
+├── textures/
+│   ├── texture_00.png     # 模型贴图（可多个）
+│   └── texture_01.png
+├── motions/
+│   ├── Idle.motion3.json  # 待机动作
+│   └── TapBody.motion3.json
+├── expressions/
+│   ├── f01.exp3.json      # 表情文件（新版后缀 .exp3.json）
+│   └── f02.exp3.json
+├── physics3.json          # 物理设置
+├── pose3.json             # 姿势/显示规则（可选）
+└── userdata3.json         # 自定义参数定义（可选）
+```
+ **📁 文件说明**
+
+| 文件名                    | 说明                                                         |
+| ------------------------- | ------------------------------------------------------------ |
+| `model3.json`             | 模型入口文件，包含纹理路径、moc3 绑定、物理文件、动作、表情等资源统一配置 |
+| `MyModel.moc3`            | 模型核心文件，包含顶点信息、变形、参数结构等（与旧版 `.moc` 不兼容） |
+| `textures/texture_xx.png` | 模型贴图目录，可有多张贴图，分开存放                         |
+| `motions/*.motion3.json`  | 动作文件，每个 json 对应一个动作序列，支持帧、曲线、声音绑定等 |
+| `expressions/*.exp3.json` | 表情文件，用于快速切换面部状态                               |
+| `physics3.json`           | 模拟物理摆动，如发丝、胸部、挂件等                           |
+| `pose3.json`              | 控制哪些部件显示/隐藏，例如双马尾左右切换                    |
+| `userdata3.json`          | 可选字段，用于自定义扩展（如热点定义、标签等）               |
+
+> 常见的主流二游，如《pjsk》以及国内的二游基本上都使用的是这个技术
+
+ **🔶 Spine（2D骨骼动画系统）**
+
+[Spine](http://esotericsoftware.com/) 是由 Esoteric Software 开发的 2D 骨骼动画工具，广泛用于游戏角色动画、UI 动画、看板娘等场景。
+
+目前webgal虽然说了将会支持Spine，但是目前的支持程度是千早爱音大雷，所以你只需要知道bandream手游里面的糖氏小人用的是这个技术就行，我就不在此赘述了。
+
+而且这个也不属于live2d技术……我以后会专门讲解这个是什么。
+
+它与 Live2D 的最大不同在于：**Spine 使用骨骼结构与插值动画，而非图层变形来实现动画效果。**所以spine对网页游戏等支持力度会更好
+
+
+
+**Q：我是一个可怜的二创作者，我该如何实现改模？**
+
+**A：实际上我们常见的**
